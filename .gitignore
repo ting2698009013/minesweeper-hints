@@ -1,0 +1,12 @@
+.env*
+.venv/
+__pycache__/
+*.pyc
+outputs/
+results/
+*.dll
+*.jsonl
+*.mp4
+*.log
+work/
+node_modules/
