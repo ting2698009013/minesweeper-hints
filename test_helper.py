@@ -45,6 +45,14 @@ def blank(rule="V"):
     return VisibleBoard("test","test",3,3,[rule],None,[[Cell("hidden") for _ in range(3)] for _ in range(3)],{})
 
 class HelperTests(unittest.TestCase):
+    def test_readme_example(self):
+        board = VisibleBoard("demo","V",1,2,["V"],1,
+                             [[Cell("clue","O",1), Cell("hidden")]],{})
+        result = get_hint(board,4)
+        self.assertEqual(result["status"], "hint")
+        self.assertTrue(result["target"]["mine"])
+        self.assertEqual(result["target"]["col"],2)
+
     def test_all_global_rules_against_exhaustive_enumeration(self):
         for rule in ["V","B","C","D","S","Q","T","O"]:
             engine=HintEngine(blank(rule),seconds=60)
